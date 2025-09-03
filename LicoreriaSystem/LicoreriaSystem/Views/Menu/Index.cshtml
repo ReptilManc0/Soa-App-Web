@@ -1,0 +1,738 @@
+﻿@{
+    Layout = "/Views/Shared/_Layout.cshtml";
+}
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700" />
+<link rel="stylesheet" href="https://maxst.icons8.com/vue-static/landings/line-awesome/font-awesome-line-awesome/css/all.min.css">
+<link rel="stylesheet" href="https://maxst.icons8.com/vue-static/landings/line-awesome/line-awesome/1.3.0/css/line-awesome.min.css">
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+<link href="~/Content/Estilos/Parpadeante.css" rel="stylesheet" />
+
+<div id="preloader">
+    <div class="loader"></div>
+</div>
+
+<div class="page-container">
+    <div class="sidebar-menu" style="background: #1D202B">
+        <div class="sidebar-header" style="background: #1D202B">
+            <div class="logo">
+                <a href=""><img class="image-input image-input-outline" src="~/Content/dist/assets/media/avatars/Logo.png" alt="logo"></a>
+                <div class="mt-2">
+                    <h5 class="text-white">@ViewData["data"]</h5>
+                    <span class="badge badge-light-success mt-2">@ViewData["perfil"]</span>
+                    <span class="badge badge-light-danger mt-2" id="user-active">@ViewData["user"]</span>
+                </div>
+            </div>
+        </div>
+        <div class="main-menu p-0">
+            <div class="menu-inner">
+                <nav>
+                    <ul class="metismenu" id="menu">
+                        <li id="liDashboardOption" style="cursor: pointer; color: #8992A9;">
+                            <a id="btnDashboardOption" style=""><i class="ti-dashboard"></i><span> Dashboard</span></a>
+                        </li>
+                        <li>
+                            <a href="javascript:void(0)" aria-expanded="true">
+                                <i class="ti-layout-sidebar-left"></i><span>
+                                    Ventas
+                                </span>
+                            </a>
+                            <ul class="collapse">
+                                <li class="menu-item" aria-haspopup="true" id="liVentaOption" style="cursor: pointer; color: #8992A9"><a class="menu-link" id="btnVentaOption">Registro</a></li>
+                                <li class="menu-item" aria-haspopup="true" id="liVentaOption2" style="cursor: pointer; color: #8992A9"><a class="menu-link" id="btnVentaOption2">Reporte ventas (datos)</a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a href="javascript:void(0)" aria-expanded="true"><i class="ti-pie-chart"></i><span>Producto</span></a>
+                            <ul class="collapse">
+                                <li class="menu-item" aria-haspopup="true" id="liProductoOption" style="cursor: pointer; color: #8992A9"><a class="menu-link" id="btnProductoOption">Mantenimiento Producto</a></li>
+                                <!--<li><a href="linechart.html">line Chart</a></li>
+                                <li><a href="piechart.html">pie chart</a></li>-->
+                            </ul>
+                        </li>
+                        @*<li>
+                            <a href="javascript:void(0)" aria-expanded="true">
+                                <i class="ti-shopping-cart"></i>
+                                <span>Gestión de compras</span>
+                            </a>
+                            <ul class="collapse">
+                                <li id="liComprasOption" style="cursor: pointer; color: #8992A9">
+                                    <a id="btnComprasOption">Compras</a>
+                                </li>
+                                <li id="liNCreditoOption" style="cursor: pointer; color: #8992A9">
+                                    <a id="btnNCreditoOption">Nota de crédito</a>
+                                </li>
+                                <li id="liCAlmacenOption" style="cursor: pointer; color: #8992A9">
+                                    <a id="btnCAlmacenOption">Consulta Almacén</a>
+                                </li>
+                            </ul>
+                        </li>*@
+                        @*<li>
+                            <a href="javascript:void(0)" aria-expanded="true">
+                                <i class="fa fa-table"></i>
+                                <span>Maestros</span>
+                            </a>
+                            <ul class="collapse">
+                                <li id="liPersonalOption" style="cursor: pointer; color: #8992A9">
+                                    <a id="btnPersonalOption" style="">Personal</a>
+                                </li>
+                                <li id="liProveedorOption" style="cursor: pointer; color: #8992A9">
+                                    <a id="btnPproveedorOption">Proveedor</a>
+                                </li>
+                                <li id="liMarcaOption" style="cursor: pointer; color: #8992A9">
+                                    <a id="btnMarcaOption">Marca</a>
+                                </li>
+                                <li id="liGrupoOption" style="cursor: pointer; color: #8992A9">
+                                    <a id="btnGrupoOption">Grupo</a>
+                                </li>
+                                <li id="liSubGrupoOption" style="cursor: pointer; color: #8992A9">
+                                    <a id="btnSubGrupoOption">SubGrupo</a>
+                                </li>
+                                <li id="liMercaderiaOption" style="cursor: pointer; color: #8992A9">
+                                    <a id="btnMercaderiaOption">Mercadería</a>
+                                </li>
+                                <li id="liVendedorOption" style="cursor: pointer; color: #8992A9">
+                                    <a id="btnVendedorOption">Vendedor</a>
+                                </li>
+                                <li id="liClienteOption" style="cursor: pointer; color: #8992A9">
+                                    <a id="btnClienteOption">Cliente</a>
+                                </li>
+                            </ul>
+                        </li>*@
+                        @*<li>
+                            <a href="javascript:void(0)" aria-expanded="true">
+                                <i class="ti-slice"></i>
+                                <span>Estado de cuenta</span>
+                            </a>
+                            <ul class="collapse">
+                                <li id="liSaldosOption" style="cursor: pointer; color: #8992A9">
+                                    <a id="btnSaldosOption">Saldos</a>
+                                </li>
+                                <li id="liMBancarioOption" style="cursor: pointer; color: #8992A9">
+                                    <a id="btnMBancarioOption">Movimientos bancario</a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li><a href="maps.html"><i class="ti-map-alt"></i> <span>maps</span></a></li>
+                        <li><a href="invoice.html"><i class="ti-receipt"></i> <span>Invoice Summary</span></a></li>
+                        <li>
+                            <a href="javascript:void(0)" aria-expanded="true"><i class="ki-duotone ki-setting-4"></i> <span>Configuraciones</span></a>
+                            <ul class="collapse">
+                                <li id="liMTablaNumeracionOption" style="cursor: pointer; color: #8992A9 ">
+                                    <a id="btnMTablaNumeracionOption">Mantenimiento de tabla de numeración</a>
+                                </li>
+                                <li id="liStockSinceradoOption" style="cursor: pointer; color: #8992A9 ">
+                                    <a id="btnStockSinceradoOption">Stock sincerado</a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a href="javascript:void(0)" aria-expanded="true">
+                                <i class="fa fa-exclamation-triangle"></i>
+                                <span>Error</span>
+                            </a>
+                            <ul class="collapse">
+                                <li><a href="404.html">Error 404</a></li>
+                                <li><a href="403.html">Error 403</a></li>
+                                <li><a href="500.html">Error 500</a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a href="javascript:void(0)" aria-expanded="true">
+                                <i class="fa fa-align-left"></i> <span>
+                                    Multi
+                                    level menu
+                                </span>
+                            </a>
+                            <ul class="collapse">
+                                <li><a href="#">Item level (1)</a></li>
+                                <li><a href="#">Item level (1)</a></li>
+                                <li>
+                                    <a href="#" aria-expanded="true">Item level (1)</a>
+                                    <ul class="collapse">
+                                        <li><a href="#">Item level (2)</a></li>
+                                        <li><a href="#">Item level (2)</a></li>
+                                        <li><a href="#">Item level (2)</a></li>
+                                    </ul>
+                                </li>
+                                <li><a href="#">Item level (1)</a></li>
+                            </ul>
+                        </li>*@
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </div>
+
+    <div class="main-content bg-white">
+        <div class="header-area" style="background: linear-gradient(90deg, #1D202B, #2A2E3E); padding: 20px 15px;">
+            <div class="row align-items-center">
+                <div class="col-md-6 col-sm-8 clearfix">
+                    <div class="nav-btn pull-left" style="background: #1D202B; cursor: pointer; margin: 0; border-bottom-right-radius:20px">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+                <div class="col-md-6 col-sm-4 d-flex justify-content-end align-items-center">
+                    <ul class="notification-area d-flex align-items-center list-unstyled mb-0">
+                        <li class="dropdown">
+
+                            <span class="badge badge-light-success blink" style="font-size:15px; background:transparent" id="spn_sconnect"><i class="bi bi-broadcast-pin" style="font-size: 15px; padding-right: 5px; color: #50cd89"></i>Servicio conectado</span>
+                        </li>
+                        <li class="me-3" id="full-view">
+                            <i class="ti-fullscreen" style="color: #fff; font-size: 18px; cursor: pointer;"></i>
+                        </li>
+                        <li class="me-3" id="full-view-exit">
+                            <i class="ti-zoom-out" style="color: #fff; font-size: 18px; cursor: pointer;"></i>
+                        </li>
+                        <li class="dropdown">
+                            <i class="ti-bell dropdown-toggle text-white" data-toggle="dropdown" style="font-size: 18px; cursor: pointer; position: relative;">
+                                <span id="NumberNotify" class="position-absolute top-0 start-100 translate-middle rounded-pill bg-danger" style="padding-left:0;">3</span>
+                            </i>
+                            <div class="notis-respo dropdown-menu  notify-box shadow-sm p-3" style="width: 300px; background: #2A2E3E; color: #fff; border-radius: 8px;">
+                                <span class="notify-title d-block mb-3 text-white rounded-3 text-center" style="background: #1b1b28">Notificaciones</span>
+                                <div class="nofity-list">
+                                    @*Notificacion de Facturas*@
+                                    <a href="#" class="notify-item d-flex align-items-start mb-2 text-decoration-none text-white">
+                                        <div class="notify-thumb me-2">
+                                            <i class="ti-info-alt text-success" style="font-size: 18px;"></i>
+                                        </div>
+                                        <div class="notify-text">
+                                            <p class="mb-0">Nuevo mensaje recibido</p>
+                                            <span style="font-size: 12px; color: #aaa;">Hace 2 minutos</span>
+                                        </div>
+                                    </a>
+                                    @*<a href="#" class="notify-item">
+                                        <div class="notify-thumb"></div>
+
+                                    </a>*@
+                                </div>
+                            </div>
+                        </li>
+                        <li class="dropdown me-3">
+                            <i class="fa fa-envelope-o dropdown-toggle text-white" data-toggle="dropdown" style="font-size: 18px; cursor: pointer; position: relative;">
+                                <span class="position-absolute top-0 start-100 translate-middle rounded-pill bg-danger" style="padding-left:0;">3</span>
+                            </i>
+                            <div class="dropdown-menu notify-box nt-enveloper-box shadow-sm p-3" style="width: 300px; background: #2A2E3E; color: #fff; border-radius: 8px;">
+                                <span class="notify-title d-block mb-3 text-white rounded-3 text-center" style="background: #1b1b28">Mensajes</span>
+                                <div class="nofity-list">
+                                    <a href="#" class="notify-item d-flex align-items-start mb-2 text-decoration-none text-white">
+                                        <div class="notify-thumb me-2">
+                                            <img src="assets/images/author/author-img1.jpg" alt="image" class="rounded-circle" style="width: 40px; height: 40px; object-fit: cover;">
+                                        </div>
+                                        <div class="notify-text">
+                                            <p class="mb-0">Aglae Mayer</p>
+                                            <span style="font-size: 12px; color: #aaa;">Hace 3 minutos</span>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="settings-btn">
+                            <i class="ti-settings text-white" style="font-size: 18px; cursor: pointer;"></i>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <!-- header area end -->
+        <!-- page title area start -->
+        <div class="page-title-area" style="padding: 20px 30px; border-radius: 10px;">
+            <div class="row align-items-center">
+                <!-- Título y Breadcrumbs -->
+                <div class="col-sm-6">
+                    <div class="breadcrumbs-area clearfix d-flex flex-column">
+                        <h4 class="page-title" id="txtheader" style="font-size: 26px; font-weight: 600; margin-bottom: 10px;">Dashboard</h4>
+                        <ul class="breadcrumbs d-flex mb-0" style="list-style-type: none; padding: 0; font-size: 14px;">
+                            <li><a href="#" style="color: #8a2be2; text-decoration: none;">Inicio</a></li>
+                            <li><span id="txtheader_min" style="margin-left: 10px;">Dashboard</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Perfil de Usuario -->
+                <div class="col-sm-6 d-flex justify-content-end align-items-center">
+                    <div class="user-profile d-flex align-items-center" style="background: #fff; padding: 8px 12px; border-radius: 30px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);">
+                        <!-- Avatar -->
+                        <img class="avatar user-thumb" src="~/Content/dist/assets/media/avatars/300-1.jpg" alt="avatar" style="width: 40px; height: 40px; object-fit: cover; border-radius: 50%; border: 2px solid #2A2E3E; margin-right: 10px;">
+
+                        <!-- Nombre de Usuario -->
+                        <h4 class="user-name dropdown-toggle text-dark" data-toggle="dropdown" style="font-size: 16px; font-weight: 600; cursor: pointer;">
+                            @ViewData["data"] <i class="fa fa-angle-down" style="font-size: 14px;"></i>
+                        </h4>
+
+                        <!-- Menú Desplegable -->
+                        <div class="dropdown-menu" style="min-width: 180px; background: #fff; border-radius: 8px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); border: none;">
+                            <a class="dropdown-item" style="cursor:pointer; color: #333; padding: 10px 15px; font-size: 14px;">
+                                <i class="fa fa-envelope" style="font-size: 14px; margin-right: 8px;"></i> Message
+                            </a>
+                            <a class="dropdown-item" style="cursor:pointer; color: #333; padding: 10px 15px; font-size: 14px;" id="btnConfigUser">
+                                <i class="ki-duotone ki-setting-2" style="font-size: 16px; margin-right: 8px;">
+                                    <span class="path1"></span><span class="path2"></span>
+                                </i> Configuración
+                            </a>
+                            <a class="dropdown-item" style="cursor:pointer; color: #333; padding: 10px 15px; font-size: 14px;" id="btnCloseSession">
+                                <i class="ki-duotone ki-exit-left" style="font-size: 16px; margin-right: 8px;">
+                                    <span class="path1"></span><span class="path2"></span>
+                                </i> Cerrar sesión
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- page title area end -->
+        <div class="main-content-inner" id="ContentInfo" style="background: #eceef7; padding: 0 10px 0">
+            @*AQUI VA EL CONTENT*@
+            @*@Html.Partial("../Personal/Index")*@
+        </div>
+    </div>
+    <!-- main content area end -->
+    <!-- footer area start-->
+    <footer>
+        <div class="footer-area">
+            <p>© Lafaryat Corporation 2023 -<a href="https://colorlib.com/wp/"> Lafaryat</a>.</p>
+        </div>
+    </footer>
+    <!-- footer area end-->
+</div>
+<!-- page container area end -->
+<!-- offset area start -->
+<div class="offset-area">
+    <div class="offset-close"><i class="ti-close"></i></div>
+    <ul class="nav offset-menu-tab">
+        <li><a class="active" data-toggle="tab" href="#activity">Activity</a></li>
+        <li><a data-toggle="tab" href="#settings">Settings</a></li>
+    </ul>
+    <div class="offset-content tab-content">
+        <div id="activity" class="tab-pane fade in show active">
+            <div class="recent-activity">
+                <div class="timeline-task">
+                    <div class="icon bg1">
+                        <i class="fa fa-envelope"></i>
+                    </div>
+                    <div class="tm-title">
+                        <h4>Rashed sent you an email</h4>
+                        <span class="time"><i class="ti-time"></i>09:35</span>
+                    </div>
+                    <p>
+                        Lorem ipsum dolor sit amet consectetur adipisicing elit. Esse distinctio itaque at.
+                    </p>
+                </div>
+                <div class="timeline-task">
+                    <div class="icon bg2">
+                        <i class="fa fa-check"></i>
+                    </div>
+                    <div class="tm-title">
+                        <h4>Added</h4>
+                        <span class="time"><i class="ti-time"></i>7 Minutes Ago</span>
+                    </div>
+                    <p>
+                        Lorem ipsum dolor sit amet consectetur.
+                    </p>
+                </div>
+                <div class="timeline-task">
+                    <div class="icon bg2">
+                        <i class="fa fa-exclamation-triangle"></i>
+                    </div>
+                    <div class="tm-title">
+                        <h4>You missed you Password!</h4>
+                        <span class="time"><i class="ti-time"></i>09:20 Am</span>
+                    </div>
+                </div>
+                <div class="timeline-task">
+                    <div class="icon bg3">
+                        <i class="fa fa-bomb"></i>
+                    </div>
+                    <div class="tm-title">
+                        <h4>Member waiting for you Attention</h4>
+                        <span class="time"><i class="ti-time"></i>09:35</span>
+                    </div>
+                    <p>
+                        Lorem ipsum dolor sit amet consectetur adipisicing elit. Esse distinctio itaque at.
+                    </p>
+                </div>
+                <div class="timeline-task">
+                    <div class="icon bg3">
+                        <i class="ti-signal"></i>
+                    </div>
+                    <div class="tm-title">
+                        <h4>You Added Kaji Patha few minutes ago</h4>
+                        <span class="time"><i class="ti-time"></i>01 minutes ago</span>
+                    </div>
+                    <p>
+                        Lorem ipsum dolor sit amet consectetur adipisicing elit. Esse distinctio itaque at.
+                    </p>
+                </div>
+                <div class="timeline-task">
+                    <div class="icon bg1">
+                        <i class="fa fa-envelope"></i>
+                    </div>
+                    <div class="tm-title">
+                        <h4>Ratul Hamba sent you an email</h4>
+                        <span class="time"><i class="ti-time"></i>09:35</span>
+                    </div>
+                    <p>
+                        Hello sir , where are you, i am egerly waiting for you.
+                    </p>
+                </div>
+                <div class="timeline-task">
+                    <div class="icon bg2">
+                        <i class="fa fa-exclamation-triangle"></i>
+                    </div>
+                    <div class="tm-title">
+                        <h4>Rashed sent you an email</h4>
+                        <span class="time"><i class="ti-time"></i>09:35</span>
+                    </div>
+                    <p>
+                        Lorem ipsum dolor sit amet consectetur adipisicing elit. Esse distinctio itaque at.
+                    </p>
+                </div>
+                <div class="timeline-task">
+                    <div class="icon bg2">
+                        <i class="fa fa-exclamation-triangle"></i>
+                    </div>
+                    <div class="tm-title">
+                        <h4>Rashed sent you an email</h4>
+                        <span class="time"><i class="ti-time"></i>09:35</span>
+                    </div>
+                </div>
+                <div class="timeline-task">
+                    <div class="icon bg3">
+                        <i class="fa fa-bomb"></i>
+                    </div>
+                    <div class="tm-title">
+                        <h4>Rashed sent you an email</h4>
+                        <span class="time"><i class="ti-time"></i>09:35</span>
+                    </div>
+                    <p>
+                        Lorem ipsum dolor sit amet consectetur adipisicing elit. Esse distinctio itaque at.
+                    </p>
+                </div>
+                <div class="timeline-task">
+                    <div class="icon bg3">
+                        <i class="ti-signal"></i>
+                    </div>
+                    <div class="tm-title">
+                        <h4>Rashed sent you an email</h4>
+                        <span class="time"><i class="ti-time"></i>09:35</span>
+                    </div>
+                    <p>
+                        Lorem ipsum dolor sit amet consectetur adipisicing elit. Esse distinctio itaque at.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div id="settings" class="tab-pane fade">
+            <div class="offset-settings">
+                <h4>General Settings</h4>
+                <div class="settings-list">
+                    <div class="s-settings">
+                        <div class="s-sw-title">
+                            <h5>Notifications</h5>
+                            <div class="s-swtich">
+                                <input type="checkbox" id="switch1" />
+                                <label for="switch1">Toggle</label>
+                            </div>
+                        </div>
+                        <p>Keep it 'On' When you want to get all the notification.</p>
+                    </div>
+                    <div class="s-settings">
+                        <div class="s-sw-title">
+                            <h5>Show recent activity</h5>
+                            <div class="s-swtich">
+                                <input type="checkbox" id="switch2" />
+                                <label for="switch2">Toggle</label>
+                            </div>
+                        </div>
+                        <p>The for attribute is necessary to bind our custom checkbox with the input.</p>
+                    </div>
+                    <div class="s-settings">
+                        <div class="s-sw-title">
+                            <h5>Show your emails</h5>
+                            <div class="s-swtich">
+                                <input type="checkbox" id="switch3" />
+                                <label for="switch3">Toggle</label>
+                            </div>
+                        </div>
+                        <p>Show email so that easily find you.</p>
+                    </div>
+                    <div class="s-settings">
+                        <div class="s-sw-title">
+                            <h5>Show Task statistics</h5>
+                            <div class="s-swtich">
+                                <input type="checkbox" id="switch4" />
+                                <label for="switch4">Toggle</label>
+                            </div>
+                        </div>
+                        <p>The for attribute is necessary to bind our custom checkbox with the input.</p>
+                    </div>
+                    <div class="s-settings">
+                        <div class="s-sw-title">
+                            <h5>Notifications</h5>
+                            <div class="s-swtich">
+                                <input type="checkbox" id="switch5" />
+                                <label for="switch5">Toggle</label>
+                            </div>
+                        </div>
+                        <p>Use checkboxes when looking for yes or no answers.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@*MODAL NOTIFICACIONES*@
+<div class="modal fade" tabindex="-1" id="_mnotifyFactu">
+    <div class="modal-dialog modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Detalle de facturas por vencer</h3>
+
+                <!--begin::Close-->
+                <div class="btn btn-icon btn-sm btn-active-light-primary ms-2" data-bs-dismiss="modal" aria-label="Close">
+                    <i class="ki-duotone ki-cross fs-1"><span class="path1"></span><span class="path2"></span></i>
+                </div>
+                <!--end::Close-->
+            </div>
+            <div class="modal-body">
+                <div class="table-responsive">
+                    <table class="table table-sm table-hover table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Resultado</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbodyNFactura">
+
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<script src="~/Content/AdminTLE/assets/js/popper.min.js"></script>
+<script src="~/Content/AdminTLE/assets/js/bootstrap.min.js"></script>
+<script src="~/Content/AdminTLE/assets/js/owl.carousel.min.js"></script>
+<script src="~/Content/AdminTLE/assets/js/metisMenu.min.js"></script>
+<script src="~/Content/AdminTLE/assets/js/jquery.slimscroll.min.js"></script>
+<script src="~/Content/AdminTLE/assets/js/jquery.slicknav.min.js"></script>
+<script src="~/Content/AdminTLE/assets/js/plugins.js"></script>
+<script src="~/Content/AdminTLE/assets/js/scripts.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+@Html.Partial("Modal")
+
+<script>
+    var loadingEl = document.createElement("div");
+
+    var esp_dt = (function () {
+        var json = null;
+        $.ajax({
+            'async': false,
+            'global': false,
+            'url': "/Content/dataTables_es.json",
+            'dataType': "json",
+            'success': function (data) {
+                json = data;
+            }
+        });
+        return json;
+    })();
+
+    var fecha_hora = "";
+
+    $("document").ready(() => {
+        Dashboard();
+        fecha_hora = GetFechaHora();
+    });
+
+    $("#btnVentaOption").on("click", () => {
+        LoadContentView("GET", "/Ventas/Ventas", "liVentaOption", "Ventas");
+    });
+
+    $("#btnVentaOption2").on("click", () => {
+        LoadContentView("GET", "/Ventas/ReporteTabla", "liVentaOption2", "Ventas");
+    });
+
+    $("#btnProductoOption").on("click", () => {
+        LoadContentView("GET", "/Productos/Productos", "liProductoOption", "Producto");
+    });
+
+    $("#btnPproveedorOption").on("click", () => {
+        LoadContentView("GET", "/Proveedor/Index", "liProveedorOption", "Proveedor");
+    });
+
+    $("#btnGrupoOption").on("click", () => {
+        LoadContentView("GET", "/Grupo/Index", "liGrupoOption", "Grupo");
+    });
+
+    $("#btnSubGrupoOption").on("click", () => {
+        LoadContentView("GET", "/SubGrupo/Index", "liSubGrupoOption", "SubGrupo");
+    });
+
+    $("#btnMercaderiaOption").on("click", () => {
+        LoadContentView("GET", "/Mercaderia/Index", "liMercaderiaOption", "Mercaderia");
+    });
+
+    $("#btnMarcaOption").on("click", () => {
+        LoadContentView("GET", "/Marca/Index", "liMarcaOption", "Marca");
+    });
+
+    $("#btnSaldosOption").on("click", () => {
+        LoadContentView("GET", "/Saldo/Index", "liSaldosOption", "Saldos");
+    });
+
+    $("#btnMBancarioOption").on("click", () => {
+        LoadContentView("GET", "/MBancario/Index", "liMBancarioOption", "Movimiento Bancario");
+    });
+
+    $("#btnComprasOption").on("click", () => {
+        LoadContentView("GET", "/Compras/Index", "liComprasOption", "Compras");
+    });
+
+    $("#btnNCreditoOption").on("click", () => {
+        LoadContentView("GET", "/NotaCredito/Index", "liNCreditoOption", "Notas de crédito");
+    });
+
+    $("#btnCAlmacenOption").on("click", () => {
+        LoadContentView("GET", "/CAlmacen/Index", "liCAlmacenOption", "Consulta Almacén");
+    });
+
+    $("#btnVendedorOption").on("click", () => {
+        LoadContentView("GET", "/Vendedor/Index", "liVendedorOption", "Vendedor");
+    });
+
+    $("#btnClienteOption").on("click", () => {
+        LoadContentView("GET", "/Cliente/Index", "liClienteOption", "Cliente");
+    });
+
+    $("#btnVPedidosOption").on("click", () => {
+        LoadContentView("GET", "/Pedido/Index", "liVPedidosOption", "Pedidos");
+    });
+
+
+     
+    $("#btnMTablaNumeracionOption").on("click", () => {
+        LoadContentView("GET", "/Numeracion/Index", "liMTablaNumeracionOption", "Mantenimiento de tabla de numeración");
+    });
+
+    
+
+    $("#btnStockSinceradoOption").on("click", () => {
+        LoadContentView("GET", "/SinceraStock/Index", "liStockSinceradoOption", "Mantenimiento de sinceración stock");
+    });
+
+    function Dashboard() {
+        LoadContentView("GET", "/Dashboard/Index", "liDashboardOption", "Dashboard");
+    }
+
+    $("#btnDashboardOption").on("click", () => {
+        Dashboard();
+    });
+
+    function LoadContentView(verbo, ruta, li, header) {
+        $.ajax({
+            type: verbo,
+            url: ruta,
+            beforeSend: function () {
+                InitLoad("Cargando Vista...");
+            },
+            success: function (result) {
+                TerminateLoad();
+                ActiveLI(li);
+                $("#ContentInfo").html(result);
+                $("#txtheader").text(header);
+                $("#txtheader_min").text(header);
+            }
+        });
+    }
+
+    function ActiveLI(name) {
+        var arreglo = [
+            "liProductoOption", "liProveedorOption", "liGrupoOption", "liSubGrupoOption", "liMercaderiaOption",
+            "liDashboardOption", "liMarcaOption", "liSaldosOption", "liMBancarioOption", "liComprasOption",
+            "liNCreditoOption", "liCAlmacenOption", "liVendedorOption", "liClienteOption", "liVPedidosOption",
+            "liMTablaNumeracionOption","liStockSinceradoOption"]
+        for (var i = 0; i < arreglo.length; i++) {
+            $("#" + arreglo[i]).removeClass("active");
+            $("#" + arreglo[i]).css("background", "none");
+        }
+        $("#" + name).addClass("active");
+        $("#" + name).css("background", "#1b1b28");
+    }
+
+    function InitLoad(cuerpo) {
+        document.body.prepend(loadingEl);
+        loadingEl.classList.add("page-loader");
+        loadingEl.classList.add("flex-column");
+        loadingEl.classList.add("bg-dark");
+        loadingEl.classList.add("bg-opacity-58");
+        loadingEl.innerHTML = `
+                    <span class="spinner-border text-primary" role="status"></span>
+                    <span class="text-white fs-2 fw-semibold mt-5">${cuerpo}</span>
+                `;
+        KTApp.showPageLoading();
+    }
+
+    function TerminateLoad() {
+        KTApp.hidePageLoading();
+        loadingEl.remove();
+    }
+
+    function ToastOption() {
+        toastr.options = {
+            "closeButton": false,
+            "debug": false,
+            "newestOnTop": false,
+            "progressBar": true,
+            "positionClass": "toastr-top-right",
+            "preventDuplicates": false,
+            "onclick": null,
+            "showDuration": "300",
+            "hideDuration": "1000",
+            "timeOut": "5000",
+            "extendedTimeOut": "1000",
+            "showEasing": "swing",
+            "hideEasing": "linear",
+            "showMethod": "fadeIn",
+            "hideMethod": "fadeOut"
+        };
+    }
+
+    function GetFechaHora() {
+        var today = new Date();
+        var now = today.toLocaleString();
+        return now;
+    }
+
+    $("#btnCloseSession").on("click", function () {
+        Swal.fire({
+            html: `¿Está seguro de cerrar sesión?`,
+            icon: "question",
+            buttonsStyling: false,
+            showCancelButton: true,
+            confirmButtonText: "Sí, cerrar sesión",
+            cancelButtonText: 'No',
+            customClass: {
+                confirmButton: "btn btn-primary",
+                cancelButton: 'btn btn-danger'
+            }
+        }).then((result) => {
+            if (result.isConfirmed) {
+                location.href = "/Menu/CloseSession";
+            }
+        });
+    });
+
+    $("#btnConfigUser").on("click", () => {
+        $("#_msetting").modal("show");
+    });
+</script>

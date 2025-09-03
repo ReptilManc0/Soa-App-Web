@@ -1,0 +1,193 @@
+﻿<div id="kt_body" class="app-blank bgi-size-cover bgi-attachment-fixed bgi-position-center bgi-no-repeat" style="height: 100%; width: 100%;">
+    <!-- Background image setup -->
+    <style>
+        #kt_body {
+            background-image: url('/Content/dist/assets/media/personalizado/fondo3.jpg');
+            background-position: center;
+            background-size: cover;
+            background-attachment: fixed;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: absolute;
+            width: 100%;
+            top: 0;
+        }
+
+        .login-container {
+            background: url('/Content/dist/assets/media/personalizado/fondo3.jpg');
+            background-position: center;
+            background-size: cover;
+            background-attachment: fixed;
+            position: relative;
+            padding: 30px;
+            border-radius: 10px;
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            z-index: 1;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+            border: 1px solid grey;
+        }
+
+            .login-container::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: inherit;
+                filter: blur(8px);
+                -webkit-filter: blur(8px);
+                z-index: -1;
+                border-radius: 10px;
+            }
+
+            .login-container .overlay {
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: rgba(0, 0, 0, 0.5);
+                border-radius: 10px;
+                z-index: -1;
+            }
+
+            .login-container img {
+                max-width: 100px;
+                margin-bottom: 20px;
+            }
+
+            .login-container h1 {
+                color: #fff;
+                font-size: 26px;
+                margin-bottom: 10px;
+            }
+
+            .login-container p {
+                color: #d1d1d1;
+                font-size: 14px;
+                margin-bottom: 30px;
+            }
+
+        .form-control {
+            border-radius: 50px;
+            margin-bottom: 20px;
+            padding-left: 20px;
+            padding-right: 20px;
+            border: 2px solid #fff;
+            color: #333;
+        }
+
+        .btn-login {
+            width: 100%;
+            border-radius: 50px;
+            padding: 14px;
+            background-color: #014F7D;
+            color: #fff;
+            font-weight: bold;
+            text-transform: uppercase;
+            border: 2px solid #014F7D;
+            transition: all 0.3s ease;
+        }
+
+            .btn-login:hover {
+                background-color: #026A92;
+                border-color: #026A92;
+                transform: translateY(-2px);
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            }
+
+            .btn-login:active {
+                transform: translateY(0);
+                box-shadow: none;
+            }
+
+        .forgot-password {
+            color: #fff;
+            font-size: 14px;
+        }
+
+            .forgot-password:hover {
+                color: #0096FF;
+            }
+
+        .register-link {
+            color: #fff;
+            font-size: 14px;
+        }
+
+            .register-link:hover {
+                color: #0096FF;
+            }
+    </style>
+
+    <!-- Main content -->
+    <div class="d-flex flex-column flex-root w-100 h-100 justify-content-center align-items-center">
+        <div class="login-container">
+            <img alt="Logo" src="~/Content/dist/assets/media/avatars/Logo.png" class="mb-4" />
+            <h1>Bienvenido!</h1>
+            <p>Inicia sesion para continuar</p>
+
+            <!--CARD LOGIN -->
+            <form id="form-portal" class="form fv-plugins-bootstrap5 fv-plugins-framework">
+                <div class="mb-4">
+                    <input type="text" class="form-control" name="txtusuario" id="txtusuario" placeholder="Ingresa tu usuario" autocomplete="off">
+                </div>
+                <div class="mb-4 position-relative">
+                    <input type="password" class="form-control" name="txtpassword" id="txtpassword" placeholder="••••••••" autocomplete="off">
+                    <span class="btn btn-sm btn-icon position-absolute top-50 end-0 translate-middle-y me-3" id="toggle-password">
+                        <i class="bi bi-eye d-none"></i>
+                        <i class="bi bi-eye-slash d-none"></i>
+                    </span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <a class="forgot-password" href="#" id="btnOContrasenia">Olvidaste tu contraseña?</a>
+                </div>
+                <button type="button" id="btnIniciarSesion" class="btn-login">Inciar Sesion</button>
+            </form>
+            @*<p class="register-link mt-4">Don't have an account? <a href="register.html" class="register-link">Create Account</a></p>*@
+        </div>
+    </div>
+
+    <script>
+        const togglePassword = document.getElementById('toggle-password');
+        const passwordInput = document.getElementById('txtpassword');
+
+        togglePassword.querySelector('.bi-eye').classList.add('d-none');
+        togglePassword.querySelector('.bi-eye-slash').classList.add('d-none');
+
+        passwordInput.addEventListener('input', () => {
+            const hasValue = passwordInput.value.length > 0;
+
+            togglePassword.querySelector('.bi-eye').classList.toggle('d-none', !hasValue);
+            togglePassword.querySelector('.bi-eye-slash').classList.add('d-none');
+        });
+
+        togglePassword.addEventListener('click', () => {
+            const isPassword = passwordInput.getAttribute('type') === 'password';
+            if (isPassword) {
+                passwordInput.setAttribute('type', 'text'); // Mostrar la contraseña
+                togglePassword.querySelector('.bi-eye-slash').classList.remove('d-none');
+                togglePassword.querySelector('.bi-eye').classList.add('d-none');
+            } else {
+                passwordInput.setAttribute('type', 'password'); // Ocultar la contraseña
+                togglePassword.querySelector('.bi-eye-slash').classList.add('d-none');
+                togglePassword.querySelector('.bi-eye').classList.remove('d-none');
+            }
+        });
+    </script>
+</div>
+<script>
+    $('#btnIniciarSesion').on('click', function (e) {
+
+        window.location.href = '/menu/index';
+
+
+    });
+
+
+</script>

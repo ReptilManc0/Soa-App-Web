@@ -1,0 +1,243 @@
+<link href="~/Content/dist/assets/plugins/global/plugins.bundle.css" rel="stylesheet" type="text/css" />
+<!-- Modal -->
+<div class="modal fade" id="editModal" tabindex="-1" aria-labelledby="editModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-fullscreen">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="editModalLabel">Formulario de Venta</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="container pt-6">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="card shadow-sm">
+
+                                <form class="form">
+                                    @*<div class="card-header d-flex flex-column align-items-end p-5">
+                                            <img class="image-input image-input-outline"
+                                                 src="~/Content/dist/assets/media/avatars/Logo.png"
+                                                 alt="logo"
+                                                 style="width: 100px; height: auto; object-fit: contain;">
+                                            <span class="text-muted">Direcci&oacuten: Calle Grau</span>
+                                            <span class="text-muted">Teléfono: 999-6666-777</span>
+                                            <span class="text-muted">Correo: ejemplo@gmail.com</span>
+                                        </div>*@
+
+                                    <div class="card-body pb-1">
+                                        <!-- Opci&oacuten Boleta/Factura -->
+                                        <div class="row mb-5">
+                                            <div class="col-lg-6">
+                                                <label class="form-label fw-semibold fs-6">Tipo de Comprobante:</label>
+                                                <div class="d-flex align-items-center mt-2">
+                                                    <div class="form-check me-4">
+                                                        <input class="form-check-input" type="radio" name="comprobante" id="boleta" value="3">
+                                                        <label class="form-check-label fs-6" for="boleta">Boleta</label>
+                                                    </div>
+                                                    <div class="form-check">
+                                                        <input class="form-check-input" type="radio" name="comprobante" id="factura" value="4">
+                                                        <label class="form-check-label fs-6" for="factura">Factura</label>
+                                                    </div>
+                                                </div>
+                                                <span class="form-text text-muted">Por favor escoja una opcion</span>
+                                            </div>
+                                        </div>
+
+
+                                        <!-- Secci&oacuten Boleta -->
+
+
+                                        <div id="boleta-section" class="mb-5" style="display: none;">
+
+                                            <div class="row">
+                                                <div class="col-lg-6">
+                                                    <label class="form-label fw-semibold fs-6">Cliente:</label>
+                                                    <select id="selectCliente" class="js-data-example-ajax form-select" data-dropdown-parent="#editModal" tabindex="-1"></select>
+                                                    <span class="form-text text-muted">Seleccione un cliente</span>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Secci&oacuten Factura -->
+                                        <input type="hidden" id="txtIDTipoDocFactura" class="product-id" value="">
+                                        <input type="hidden" id="txtIDDocFactura" class="product-id" value="">
+                                        <div id="factura-section" class="mb-5" style="display: none;">
+                                            <div class="row mb-3">
+                                                <div class="col-lg-6">
+                                                    <label class="form-label fw-semibold fs-6">Número de RUC:</label>
+                                                    <input type="text" class="form-control" id="txtNumRUC" placeholder="Ingrese número de RUC">
+                                                </div>
+                                            </div>
+                                            <div class="form-group row">
+                                                <div class="col-lg-6">
+                                                    <label class="form-label fw-semibold fs-6">Raz&oacuten Social:</label>
+                                                    <input type="text" id="txtRazonSocial" class="form-control" disabled placeholder="Razon Social">
+                                                </div>
+                                                <div class="col-lg-6">
+                                                    <label class="form-label fw-semibold fs-6">Estado:</label>
+                                                    <input type="text" id="txtEstado" class="form-control" disabled placeholder="Estado">
+                                                </div>
+                                            </div>
+                                            <div class="form-group row">
+                                                <div class="col-lg-6">
+                                                    <label class="form-label fw-semibold fs-6">Condici&oacuten:</label>
+                                                    <input type="text" id="txtCondicion" class="form-control" disabled placeholder="Condicion">
+                                                </div>
+                                                <div class="col-lg-6">
+                                                    <label class="form-label fw-semibold fs-6">Direcci&oacuten:</label>
+                                                    <input type="text" id="txtDireccion" class="form-control" disabled placeholder="Direccion">
+                                                </div>
+                                            </div>
+                                            <div class="form-group row">
+                                                <div class="col-lg-4">
+                                                    <label class="form-label fw-semibold fs-6">Departamento:</label>
+                                                    <input type="text" id="txtDepartamento" class="form-control" disabled placeholder="Departamento">
+                                                </div>
+                                                <div class="col-lg-4">
+                                                    <label class="form-label fw-semibold fs-6">Distrito:</label>
+                                                    <input type="text" class="form-control" id="txtDistrito" disabled placeholder="Distrito">
+                                                </div>
+                                                <div class="col-lg-4">
+                                                    <label class="form-label fw-semibold fs-6">Provincia:</label>
+                                                    <input type="text" class="form-control" id="txtProvincia" disabled placeholder="Provincia">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="card-body pb-1 pt-1">
+                                        <!-- Producto -->
+                                        <div class="row mb-5">
+                                            <div class="col-lg-12">
+                                                <label class="form-label fw-semibold fs-6">C&oacutedigo del Producto:</label>
+                                                <div class="input-group flex-nowrap">
+                                                    <span class="input-group-text">
+                                                        <i class="ki-duotone ki-notepad-bookmark fs-3"><span class="path1"></span><span class="path2"></span><span class="path3"></span><span class="path4"></span><span class="path5"></span><span class="path6"></span></i>
+                                                    </span>
+                                                    <div class="overflow-hidden flex-grow-1">
+                                                        <select id="selectProducto" class="form-select rounded-start-0" data-control="select2" data-placeholder="Select an option" data-dropdown-parent="#editModal" tabindex="-1">
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="card-body pb-1 pt-1">
+                                        <div class="row">
+                                            <!-- Tabla de productos -->
+                                            <div class="col-lg-8">
+                                                <div class="table-responsive">
+                                                    <table class="table table-bordered">
+                                                        <thead class="table-light">
+                                                            <tr>
+                                                                <th>    </th>
+                                                                <th>Cantidad</th>
+                                                                <th>U.M.</th>
+                                                                <th>C&oacutedigo</th>
+                                                                <th>Descripci&oacuten</th>
+                                                                <th>Precio</th>
+                                                                <th>Total</th>
+
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody id="product-table">
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+
+                                            <!-- Resumen -->
+                                            <div class="col-lg-4">
+                                                <label class="form-label fw-semibold fs-6">Resumen:</label>
+                                                <div class="mb-3">
+
+                                                    <input type="hidden" id="txtTotalGravado" class="form-control" disabled placeholder="0.00">
+                                                </div>
+                                                <div class="mb-3">
+
+                                                    <input type="hidden" id="txtIGV" class="form-control" disabled placeholder="0.00">
+                                                </div>
+                                                <div class="mb-3">
+                                                    <label>Total:</label>
+                                                    <input type="text" id="txtTotal" class="form-control" disabled placeholder="0.00">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="card-body pb-1 pt-1">
+                                        <div class="row mt-5">
+                                            <div class="col-lg-12">
+                                                <label class="form-label fw-bold fs-6">Forma de Pago:</label>
+                                                <div class="row">
+                                                    <div class="col-lg-6 d-flex align-items-center">
+                                                        <label class="d-flex align-items-center">
+                                                            <input type="radio" name="forma_pago" hidden value="1" id="pago-efectivo" style="cursor:pointer">
+                                                            <img class="me-2 rounded-circle" src="~/Content/dist/assets/media/avatars/Efectivo.png" alt="Efectivo" style="width: 60px; height: 60px;">
+                                                            <span>Efectivo</span>
+                                                        </label>
+                                                    </div>
+                                                    <div class="col-lg-6 d-flex align-items-center">
+                                                        <label class="d-flex align-items-center">
+                                                            <input type="radio" name="forma_pago" hidden value="2" id="pago-yape" style="cursor:pointer">
+                                                            <img class="me-2 rounded-circle" src="~/Content/dist/assets/media/avatars/Yape.png" alt="Yape" style="width: 60px; height: 60px;">
+                                                            <span>Yape</span>
+                                                        </label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Detalles Forma de Pago -->
+                                        <div class="row">
+
+                                            <!-- Detalles Efectivo -->
+                                            <div class="col-lg-12" id="detalle-efectivo" style="display: none;">
+                                                <div class="form-group row">
+                                                    <div class="col-lg-6">
+                                                        <label>Total de Pago:</label>
+                                                        <input type="number" id="txtPagoEfectivo" class="form-control">
+                                                    </div>
+                                                    <div class="col-lg-6">
+                                                        <label>Total Vuelto:</label>
+                                                        <input type="text" id="txtVuelto" class="form-control" disabled>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <!-- Detalles Yape -->
+                                            <div class="col-lg-12" id="detalle-yape" style="display: none;">
+                                                <div class="form-group row">
+                                                    <div class="col-lg-6">
+                                                        <label>Total de Pago:</label>
+                                                        <input type="number" id="txtPagoYape" class="form-control">
+                                                    </div>
+                                                    <div class="col-lg-6">
+                                                        <label>C&oacutedigo de Yapeo:</label>
+                                                        <input type="text" class="form-control" id="txtCodigoYape" placeholder="Ingrese el c&oacutedigo">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Footer -->
+                                    <div class="card-footer d-flex justify-content-start">
+                                       
+                                        <button type="button" id="btnActualizarVenta" class="btn btn-secondary">Actualizar Venta</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@Scripts.Render("~/Scripts/Ventas/Index.js")
+@Scripts.Render("~/Scripts/ReporteTabla/Index.js")
+
+<script src="~/Content/dist/assets/plugins/global/plugins.bundle.js"></script>

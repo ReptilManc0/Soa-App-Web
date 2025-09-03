@@ -1,0 +1,207 @@
+<!--MODAL_CREATE-->
+<div class="modal fade" id="_modalProductoInsert" tabindex="-1" role="dialog" aria-labelledby="exampleModalSizeLgLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalSizeLgLabel">Nuevo Producto</h5>
+                <!--begin::Close-->
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <!--end::Close-->
+            </div>
+            <div class="modal-body">
+                <!-- Contenido del modal -->
+                <!--begin::Form-->
+                <form id="form_add_producto" class="form fv-plugins-bootstrap5 fv-plugins-framework">
+                    <!-- Nombre del producto -->
+                    <div class="col-md-12 fv-plugins-icon-container fv-row mb-4">
+                        <div class="col-md-12 fv-plugins-icon-container fv-row">
+                            <label class="form-label required" id="basic-addon2">
+                                <i class="ti ti-user"></i>&nbsp; Nombre del producto
+                            </label>
+                            <input type="text" name="txtnombre" id="txtnombre" class="form-control" placeholder="Ingrese el nombre del Producto" />
+                        </div>
+                    </div>
+                    <!-- Codigo de Barra -->
+                    <div class="col-md-12 fv-plugins-icon-container fv-row mb-4">
+                        <label class="form-label">Codigo de Barra:</label>
+                        <input type="text" class="form-control" id="codBarra" placeholder="Ingrese el Codigo de  Barras" />
+                    </div>
+                    <!-- C&oacutedigo del Producto -->
+                    <div class="col-md-12 fv-plugins-icon-container fv-row mb-4">
+                        <label class="form-label">Codigo del Producto:</label>
+                        <input type="text" class="form-control" id="codProd" placeholder="Ingrese el Codigo de Producto" />
+                    </div>
+                    <!-- Stock -->
+                    <div class="col-md-12 fv-plugins-icon-container fv-row mb-4">
+                        <label class="form-label required" id="basic-addon2">
+                            <i class="ti ti-box"></i>&nbsp; Stock
+                        </label>
+                        <input class="form-control" type="number" value="1" min="1" id="numstock" name="numstock">
+                    </div>
+                    <!-- Unidad de Medida -->
+                    <div class="col-md-12 fv-plugins-icon-container fv-row mb-4">
+                        <label class="form-label required" id="basic-addon2">
+                            <i class="ti ti-ruler"></i>&nbsp; Unidad de Medida
+                        </label>
+                        <div class="radio-inline col-md-12 fv-plugins-icon-container fv-row d-flex gap-4 align-items-center">
+                            <label class="form-check-label d-block">
+                                <input class="form-check-input" type="radio" name="radiosaddum" id="radiosaddum" value="UNIDAD" data-gtm-form-interact-field-id="3">
+                                <span></span>
+                                Unidad
+                            </label>
+                            <label class="form-check-label d-block">
+                                <input class="form-check-input" type="radio" name="radiosaddum" id="radiosaddum" value="PAQUETE" data-gtm-form-interact-field-id="0">
+                                <span></span>
+                                Paquete
+                            </label>
+                        </div>
+                    </div>
+                    <!-- Producto con Promoci&oacuten -->
+                    <div class="col-md-12 fv-plugins-icon-container fv-row mb-4">
+                        <label class="form-label required" id="basic-addon2">
+                            <i class="ti ti-tag"></i>&nbsp; Producto con Promoci&oacuten?
+                        </label>
+                        <div class="radio-inline col-md-12 fv-plugins-icon-container fv-row d-flex gap-4 align-items-center">
+
+                            <label class="form-check-label d-block">
+                                <input class="form-check-input mb-2" type="radio" name="radiosaddprom" id="radiosaddprom" value="1" data-gtm-form-interact-field-id="3">
+                                <span></span>
+                                Si
+                            </label>
+                            <label class="form-check-label d-block">
+                                <input class="form-check-input mb-2" type="radio" name="radiosaddprom" id="radiosaddprom" value="0" data-gtm-form-interact-field-id="0">
+                                <span></span>
+                                No
+                            </label>
+                        </div>
+                    </div>
+                    <!-- Precio -->
+                    <div class="col-md-12 fv-plugins-icon-container fv-row mb-4">
+                        <label class="form-label">Precio:</label>
+                        <input type="number" step="0.1" min="0.1" class="form-control" id="precioadd" placeholder="Ingrese el Precio Unitario del Producto" />
+                    </div>
+                </form>
+            </div>
+            <!-- Footer del modal -->
+            <div class="modal-footer">
+                <button type="button" id="btnGuardarProducto" class="btn btn-success fs-5 d-flex align-items-center"><i style="font-size:18px" class="fa fa-save"></i>Guardar</button>
+                <button type="button" class="btn btn-secondary fs-5 d-flex align-items-center" data-bs-dismiss="modal"><i style="font-size:18px" class="fa fa-times"></i>Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL_UPDATE -->
+<div class="modal fade" id="updateModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalSizeLgLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <!-- Encabezado del Modal -->
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalSizeLgLabel">Actualizar Producto</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <!-- Formulario -->
+                <form id="form_update_producto" class="form fv-plugins-bootstrap5 fv-plugins-framework">
+                    <input type="hidden" id="idProductoHidden" name="idProductoHidden" value="" />
+
+                    <!-- Nombre del Producto -->
+                    <div class="col-md-12 fv-plugins-icon-container fv-row mb-4">
+                        <label class="form-label required">
+                            <i class="ti ti-user"></i>&nbsp; Nombre del Producto
+                        </label>
+                        <input type="text" id="txtNombreUpd" name="txtNombreUpd" class="form-control" placeholder="Actualizar nombre del Producto" required />
+                        <span class="form-text text-muted text-danger">Este apartado es obligatorio</span>
+                    </div>
+
+                    <!-- C&oacutedigo de Barras -->
+                    <div class="col-md-12 fv-plugins-icon-container fv-row mb-4">
+                        <label class="form-label">
+                            <i class="ti ti-qrcode"></i>&nbsp; C&oacutedigo de Barra
+                        </label>
+                        <input type="text" class="form-control" id="codBarraUpd" name="codBarraUpd" placeholder="Actualizar el Codigo de Barras" />
+                    </div>
+
+                    <!-- C&oacutedigo del Producto -->
+                    <div class="col-md-12 fv-plugins-icon-container fv-row mb-4">
+                        <label class="form-label">
+                            <i class="ti ti-barcode"></i>&nbsp; C&oacutedigo del Producto
+                        </label>
+                        <input type="text" class="form-control" id="codProdUpd" placeholder="Actualizar el Codigo de Producto" />
+                    </div>
+
+                    <!-- Stock -->
+                    <div class="col-md-12 fv-plugins-icon-container fv-row mb-4">
+                        <label class="form-label required">
+                            <i class="ti ti-box"></i>&nbsp; Stock
+                        </label>
+                        <input class="form-control" type="number" value="1" min="1" id="numStockUpd" name="numStockUpd">
+                    </div>
+
+                    <!-- Unidad de Medida -->
+                    <div class="col-md-12 fv-plugins-icon-container fv-row mb-4">
+                        <label class="form-label required">
+                            <i class="ti ti-ruler"></i>&nbsp; Unidad de Medida
+                        </label>
+                        <div class="d-flex gap-4 align-items-center">
+                            <label class="form-check-label d-block">
+                                <input class="form-check-input" type="radio" name="radiosupdum" id="radiosupdumUnidad" value="UNIDAD" data-gtm-form-interact-field-id="3">
+                                <span></span>
+                                Unidad
+                            </label>
+                            <label class="form-check-label d-block">
+                                <input class="form-check-input" type="radio" name="radiosupdum" id="radiosupdumPaquete" value="PAQUETE" data-gtm-form-interact-field-id="0">
+                                <span></span>
+                                Paquete
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Producto con Promoci&oacuten -->
+                    <div class="col-md-12 fv-plugins-icon-container fv-row mb-4">
+                        <label class="form-label required">
+                            <i class="ti ti-tag"></i>&nbsp; Producto con Promoci&oacuten?
+                        </label>
+                        <div class="d-flex gap-4 align-items-center">
+                            <label class="form-check-label d-block">
+                                <input class="form-check-input mb-2" type="radio" name="radiosupdprom" value="1" required>
+                                <span></span>
+                                S&iacute
+                            </label>
+                            <label class="form-check-label d-block">
+                                <input class="form-check-input mb-2" type="radio" name="radiosupdprom" value="0" required>
+                                <span></span>
+                                No
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Precio -->
+                    <div class="col-md-12 fv-plugins-icon-container fv-row mb-4">
+                        <label class="form-label">
+                            <i class="ti ti-currency-dollar"></i>&nbsp; Precio
+                        </label>
+                        <input type="number" step="0.1" min="0.1" class="form-control" id="precioupd" placeholder="Actualizar el Precio Unitario del Producto" />
+                    </div>
+
+                    <!-- Botones -->
+                    <div class="modal-footer">
+                        <button type="button" id="btnUpdateProductos" class="btn btn-success fs-5 d-flex align-items-center">
+                            <i style="font-size:18px" class="fa fa-save"></i>Actualizar
+                        </button>
+                        <button type="button" class="btn btn-secondary fs-5 d-flex align-items-center" data-bs-dismiss="modal">
+                            <i style="font-size:18px" class="fa fa-times"></i>Cancelar
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+<script src="~/Scripts/Productos/Validate.js"></script>
+<script src="~/Scripts/Productos/Index.js"></script>
