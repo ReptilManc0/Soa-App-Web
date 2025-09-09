@@ -6,8 +6,8 @@ var Idventa=null;
 
     var selectedCliente = null;
 
-
-
+const $productTable = $('#product-table');
+const $selectProducto = $('#selectProducto');
 
 function EliminarVenta(idventa) {
     Swal.fire({
@@ -140,6 +140,11 @@ function ListarDetallesVenta(idventa) {
    
 
 }
+function obtenerIdsProductos() {
+    return $productTable.find('.product-id').map(function () {
+        return $(this).val();
+    }).get();
+}
 
 function LlenarCamposModal(listardetalle) {
 
@@ -224,6 +229,13 @@ function LlenarCamposModal(listardetalle) {
             $('#selectCliente').append(clienteOption).trigger('change'); // Añadir y seleccionar el cliente
         }
 
+        function calcularVuelto() {
+            const totalPagoEfectivo = parseFloat($('#txtPagoEfectivo').val()) || 0;
+            const total = parseFloat($('#txtTotal').val()) || 0;
+            const vuelto = totalPagoEfectivo - total;
+            $('#txtVuelto').val(vuelto >= 0 ? vuelto.toFixed(2) : "0.00");
+        }
+        $('#txtPagoEfectivo').on('input', calcularVuelto);
 
 
 
@@ -285,6 +297,18 @@ function LlenarCamposModal(listardetalle) {
 
     // Llenar resumen
 
+    function actualizarTotales() {
+        let totalGravado = 0;
+        $productTable.find('.total').each(function () {
+            totalGravado += parseFloat($(this).val()) || 0;
+        });
+        const igv = 0;
+        const total = totalGravado;
+        $('#txtTotalGravado').val(totalGravado.toFixed(2));
+        $('#txtIGV').val(igv.toFixed(2));
+        $('#txtTotal').val(total.toFixed(2));
+        
+    }
 
     $('#txtTotal').val(listardetalle.cant_total_venta);
     actualizarTotales();
@@ -325,10 +349,92 @@ function LlenarCamposModal(listardetalle) {
 
     });
 
+    function isProductDuplicated(productId) {
+        return obtenerIdsProductos().includes(productId.toString());
+    }
 
 
+    $selectProducto.select2({
+        placeholder: 'Seleccione un Producto',
+        allowClear: true,
+        minimumInputLength: 2,
+        ajax: {
+            type: "POST",
+            url: '/Productos/ListarProducto',
+            dataType: 'json',
+            delay: 250,
+            data: params => ({ "busqueda": params.term }),
+            processResults: data => ({
+                results: data.data.map(item => ({
+                    id: item.idproducto,
+                    text: item.desc_nombre_producto,
+                    cant_stock: item.cant_stock,
+                    desc_unidad_medida: item.desc_unidad_medida,
+                    desc_cod_producto: item.desc_cod_producto,
+                    desc_nombre_producto: item.desc_nombre_producto,
+                    cant_precio: item.cant_precio
+                }))
+            }),
+        },
+        templateResult: option => !option.id ? option.text : $(
+            `<div>
+            <strong>${option.text}</strong> 
+            <span class="text-muted">S/ ${option.cant_precio || '0.00'}</span>
+        </div>`
+        ),
+        templateSelection: option => option.text || option.id,
+        width: '100%'
+    });
 
+    $selectProducto.on('select2:select', e => {
+        const selectedData = e.params.data;
+        const datos = {
+            idproducto: selectedData.id,
+            cant_cantidad_producto: 1,
+        };
 
+        $.ajax({
+            url: "/Ventas/VerificarStock",
+            type: 'POST',
+            contentType: 'application/json',
+            data: JSON.stringify(datos),
+            success: response => {
+                const jparse = JSON.parse(response);
+                if (jparse.estado < 1) {
+                    MensajePersonalizado(jparse.resultado, 'error', 'btn btn-danger');
+                    return;
+                }
+                if (isProductDuplicated(selectedData.id)) {
+                    MensajePersonalizado('El producto ya esta agregado a la lista', 'error', 'btn btn-danger');
+                    return;
+                }
+                toastr.success(jparse.resultado);
+                idventa = jparse.estado;
+                const cantidad = 1;
+                const precio = selectedData.cant_precio || 0;
+                const total = cantidad * precio;
+                const nuevaFila = `
+                <tr>
+                    <td><input type="button" class="form-control btn btn-danger form-control-sm borrarProducto" value="x"></td>
+                    <td><input type="number" id="txtCantidad${selectedData.id}" class="form-control form-control-sm cantidad" value="${cantidad}" min="1"></td>
+                    <td><input type="text" id="txtUnidadMedida${selectedData.id}" class="form-control form-control-sm" value="${selectedData.desc_unidad_medida}" disabled></td>
+                    <td><input type="text" id="txtCodigoProducto${selectedData.id}" class="form-control form-control-sm" value="${selectedData.desc_cod_producto}" disabled></td>
+                    <td><input type="text" id="txtNombreProducto${selectedData.id}" class="form-control form-control-sm" value="${selectedData.desc_nombre_producto}" disabled></td>
+                    <td><input type="number" step="0.1" id="txtPrecio${selectedData.id}" class="form-control form-control-sm precio" value="${precio}" min="0.1" step="any"></td>
+                    <td><input type="text" id="txtTotal${selectedData.id}" class="form-control form-control-sm total" value="${total.toFixed(2)}" disabled></td>
+                    <input type="hidden" id="txtIDProducto${selectedData.id}"  class="product-id" value="${selectedData.id}">
+                </tr>
+            `;
+                $productTable.append(nuevaFila);
+                actualizarTotales();
+                calcularVuelto();
+            },
+            error: (xhr, status, error) => {
+                console.error('Error al generar la venta:', error);
+                MensajePersonalizado('Error al generar la venta.', 'error', 'btn btn-danger');
+            }
+        });
+    });
 
 
 

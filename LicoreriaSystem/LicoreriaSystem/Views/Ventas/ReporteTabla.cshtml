@@ -1,3 +1,10 @@
+
+@Scripts.Render("~/Scripts/ReporteTabla/Index.js")
+@Scripts.Render("~/Scripts/Ventas/Index.js")
+@Html.Partial("Modal")
+
+
+
 <style>
     .paginate_button {
         margin-top: 0px !important;
@@ -68,9 +75,7 @@
     </div>
 </div>
 
-@Html.Partial("Modal")
 
-@Scripts.Render("~/Scripts/ReporteTabla/Index.js")
 <script src="~/Content/dist/assets/plugins/custom/datatables/datatables.bundle.js"></script>
 <script>
     $(document).ready(function () {
@@ -207,7 +212,7 @@
 
                         stringBotonEditar =
                             "<div class='menu-item px-3'>" +
-                            "<a class='text-gray-700 menu-link px-3' onclick='AbrirModalVenta("+
+                            "<a class='text-gray-700 menu-link px-3' onclick='AbrirModalVenta(" +
                             full.idventa +
                             "); '>Editar</a>" +
                             "</div>";
@@ -264,7 +269,7 @@
                             page: 'current'
                         },
                         exportOptions: {
-                            columns: [0, 1, 2, 3,4,5,6,7,8,9]
+                            columns: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
                         }
                     },
                     {
