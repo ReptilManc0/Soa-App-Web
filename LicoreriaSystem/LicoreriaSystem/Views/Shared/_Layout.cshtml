@@ -98,44 +98,131 @@
     </div>
 
     <script>
-        
-        $("#chatIcon").on("click", () => {
-            $("#_mChatBox").fadeIn();
-        });
-        
-        $("#closeChat").on("click", () => {
-            $("#_mChatBox").fadeOut();
+
+            $("#chatIcon").on("click", function() {
+                $("#_mChatBox").fadeIn();
+
+            // Solo mostrar mensaje de bienvenida la primera vez
+            if ($("#chatMessages").children().length === 0) {
+                addMessage("¡Hola! Soy tu asistente de The Point Licorería. ¿En qué puedo ayudarte hoy?", false);
+            }
         });
 
-        
-        function addMessage(text, fromUser = true) {
+            $("#closeChat").on("click", function() {
+                $("#_mChatBox").fadeOut();
+        });
+
+            function addMessage(text, fromUser = true) {
             const color = fromUser ? "#4A90E2" : "#f1f1f1";
             const textColor = fromUser ? "#fff" : "#333";
             const align = fromUser ? "flex-end" : "flex-start";
+            const bubbleClass = fromUser ? "user-message" : "bot-message";
+
             $("#chatMessages").append(`
-          <div style="display:flex; justify-content:${align}; mb-4;">
-            <div style="max-width:75%; padding:8px 12px; border-radius:20px; background:${color}; color:${textColor}; font-size:14px;">
-              ${text}
+            <div style="display:flex; justify-content:${align}; margin-bottom: 15px;">
+                <div class="message-bubble ${bubbleClass}" style="
+                        max-width:75%;
+                        padding:10px 15px;
+                        border-radius:20px;
+                        background:${color};
+                        color:${textColor};
+                        font-size:14px;
+                        word-wrap: break-word;
+                        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+                    ">
+                    ${text}
+                </div>
             </div>
-          </div>
-        `);
+            `);
             $("#chatMessages").scrollTop($("#chatMessages")[0].scrollHeight);
         }
 
-        
-        $("#btnSend").on("click", () => {
+            // 🔥 FUNCIÓN PARA LLAMAR A TU API DE CHATGPT (async independiente)
+            async function enviarMensajeAIApi(mensaje) {
+            return new Promise((resolve, reject) => {
+                try {
+                // Mostrar indicador de "escribiendo"
+                addMessage("🤖 El bot está escribiendo...", false);
+
+            // Construir el objeto que espera tu API
+            const datosParaAPI = {
+                Id: "11223",  // O usa un ID real de usuario
+            Rol: "user",
+            Mensaje: mensaje,
+            Fecha: new Date().toISOString()
+                    };
+
+            // URL de tu API (ajusta el puerto y endpoint)
+                    const urlApi = "https://localhost:7212/api/chat/consultar";  // Cambia si es necesario
+
+            fetch(urlApi, {
+                method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+                        },
+            body: JSON.stringify(datosParaAPI)
+                    })
+                    .then(response => {
+                // Remover el mensaje "escribiendo"
+                $("#chatMessages .bot-message:last-child").remove();
+
+            if (!response.ok) {
+                            throw new Error(`Error HTTP: ${response.status} - ${response.statusText}`);
+                        }
+
+            return response.json();  // O response.text() si devuelve texto plano
+                    })
+                    .then(data => {
+                        // Extraer la respuesta (ajusta según tu API)
+                        const respuestaIA = data.respuesta || data;
+
+            // Mostrar la respuesta del bot
+            addMessage(respuestaIA, false);
+
+            resolve(respuestaIA);  // Éxito
+                    })
+                    .catch(error => {
+                console.error("Error al conectar con la IA:", error);
+
+            // Remover el mensaje "escribiendo" si hay error
+            $("#chatMessages .bot-message:last-child").remove();
+
+            // Mostrar mensaje de error amigable
+            addMessage("⚠️ Lo siento, estoy teniendo problemas para conectarme. Intenta de nuevo en unos momentos.", false);
+
+            reject(error);  // Error
+                    });
+                } catch (error) {
+                console.error("Error inesperado:", error);
+            reject(error);
+                }
+            });
+        }
+
+            // Evento del botón enviar (SIN async arrow function)
+            $("#btnSend").on("click", function() {
             const msg = $("#chatInput").val().trim();
-            if (msg.length > 0) {
-                addMessage(msg);
-                $("#chatInput").val("");
-                
-                setTimeout(() => { addMessage("Hola, ¿en qué puedo ayudarte?", false); }, 800);
-            }
+
+            if (msg.length === 0) return;
+
+            // Agregar mensaje del usuario
+            addMessage(msg, true);
+            $("#chatInput").val("");
+
+            // 🔥 LLAMAR A LA API usando .then() en lugar de await
+            enviarMensajeAIApi(msg)
+                .then(respuesta => {
+                console.log("Respuesta recibida:", respuesta);
+                })
+                .catch(error => {
+                console.error("Error en la conversación:", error);
+                });
         });
-        
-        $("#chatInput").on("keypress", (e) => {
+
+            // Permitir enviar con Enter (SIN async)
+            $("#chatInput").on("keypress", function(e) {
             if (e.which === 13) {
-                $("#btnSend").click();
+                $("#btnSend").trigger("click");
             }
         });
     </script>
